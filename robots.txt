@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arse-source.github.io/bmw-club/sitemap.xml
