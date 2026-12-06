@@ -1,6 +1,312 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Телеграм-чат владельцев БМВ — BMW CLUB</title><meta name="description" content="Русскоязычный Telegram-чат владельцев BMW. Задавайте вопросы о ремонте, диагностике, обслуживании, кодировании и запчастях БМВ."><meta name="robots" content="index,follow"><meta property="og:title" content="BMW CLUB — сообщество владельцев BMW"><meta property="og:description" content="Вопросы и обсуждения BMW в Telegram"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><link rel="icon" href="data:,"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BMW CLUB — чат владельцев BMW","inLanguage":"ru","description":"Русскоязычное сообщество для обсуждения ремонта, диагностики и обслуживания BMW"}</script><style>
-:root{color-scheme:dark;--bg:#0b0e13;--panel:#151b24;--muted:#aab5c5;--blue:#63baff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--blue)}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{border-bottom:1px solid #252d39}nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 0}.brand{font-weight:850;letter-spacing:2px}.navlink{font-size:14px;text-decoration:none}.hero{display:grid;grid-template-columns:1fr;align-items:center;gap:48px;padding:88px 0 70px}.tag{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(38px,6vw,76px);line-height:1.06;letter-spacing:-.045em;margin:18px 0 22px}h1 span{color:var(--blue)}.lead{font-size:19px;color:var(--muted);max-width:620px}.button{display:inline-flex;align-items:center;gap:12px;background:#2388d7;color:white;text-decoration:none;padding:15px 25px;border-radius:8px;font-weight:750;margin:15px 0;box-shadow:0 8px 26px #2388d72a}.button:hover{background:#176bb0}.fine{font-size:13px;color:var(--muted)}section{padding:42px 0}h2{font-size:32px;line-height:1.2;letter-spacing:-.025em;margin:0 0 22px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--panel);border:1px solid #283241;border-radius:12px;padding:23px}.tile b{display:block;color:var(--blue);font-size:12px;letter-spacing:1px}.tile h3{margin:10px 0 6px;font-size:19px}.tile p{margin:0;color:var(--muted);font-size:15px}.models{display:flex;flex-wrap:wrap;gap:9px}.models span{border:1px solid #334052;padding:7px 13px;border-radius:6px;color:#cbd6e5}details{border-bottom:1px solid #29313e;padding:17px 0}summary{cursor:pointer;font-weight:650}details p{color:var(--muted);max-width:800px}.cta{background:linear-gradient(115deg,#182b43,#151b24);padding:36px;border-radius:14px;margin:30px 0 55px}.cta p{color:var(--muted)}footer{border-top:1px solid #252d39;color:var(--muted);font-size:13px;padding:24px 0}a:focus-visible,summary:focus-visible{outline:3px solid #63baff;outline-offset:4px}@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 0;gap:20px}.tiles{grid-template-columns:1fr}.wrap{padding:0 18px}.cta{padding:24px}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Телеграм-чат владельцев БМВ — BMW CLUB</title>
+  <meta name="description" content="Русскоязычный Telegram-чат владельцев BMW. Задавайте вопросы о ремонте, диагностике, обслуживании, кодировании и запчастях БМВ.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="BMW CLUB — сообщество владельцев BMW">
+  <meta property="og:description" content="Вопросы и обсуждения BMW в Telegram">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BMW CLUB — чат владельцев BMW","inLanguage":"ru","description":"Русскоязычное сообщество для обсуждения ремонта, диагностики и обслуживания BMW"}</script>
+  <link rel="canonical" href="https://arse-source.github.io/bmw-club/">
+  <meta property="og:url" content="https://arse-source.github.io/bmw-club/">
+  <meta name="theme-color" content="#0a0c11">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0c11;
+  --panel: #11151e;
+  --text: #f5f7fb;
+  --muted: #aeb8c9;
+  --line: #ffffff20;
+  --blue: #8eb6ff;
+  --button: #9dc0ff;
+  --radius: 18px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #a9cbff; outline-offset: 5px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+[id] { scroll-margin-top: 1.5rem; }
+.wrap { width: min(100% - clamp(2rem, 8vw, 8rem), 76rem); margin-inline: auto; }
+.skip { position: absolute; z-index: 20; left: 1rem; top: 1rem; transform: translateY(-200%); padding: .6rem 1rem; background: var(--bg); }
+.skip:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); background: #0c0f16; }
+.site-nav { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); font-size: 1rem; white-space: nowrap; letter-spacing: .12em; font-weight: 850; text-decoration: none; }
+.stripes { flex: 0 0 1.4rem; width: 1.4rem; height: .85rem; margin-inline: .12rem; transform: skewX(-23deg); background: linear-gradient(90deg, #76c9ff 33%, #3268e6 33% 66%, #f35769 66%); }
+.nav-links { display: flex; gap: clamp(.85rem, 3vw, 2rem); align-items: center; }
+.nav-links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+.nav-links a:hover { color: var(--text); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .65rem 1.3rem; border: 1px solid transparent; border-radius: 9px; background: var(--button); color: #0b1b38; font-weight: 780; text-align: center; text-decoration: none; transition: translate .22s ease, box-shadow .22s ease, background-color .22s ease; }
+.button:hover { translate: 0 -2px; background: #c1d7ff; box-shadow: 0 7px 25px #5e99ff40; }
+.button:active { translate: 0 1px; }
+.button--nav { min-height: 2.65rem; font-size: .88rem; padding-inline: .95rem; background: transparent; color: var(--text); border-color: #8eb6ff55; }
+.button--nav:hover { color: #0b1b38; }
+.hero { position: relative; display: grid; align-items: center; isolation: isolate; overflow: hidden; min-height: clamp(36rem, 80svh, 50rem); background: radial-gradient(ellipse at 75% 30%, #26364f, #0d111b 70%); }
+.hero-photo { position: absolute; z-index: -2; inset: 0 0 0 29%; }
+.hero-photo img, .join-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo img { object-position: 55% 52%; filter: saturate(.72) brightness(.84); animation: frame-in 1.4s ease-out both; }
+.hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #0a0d15 0%, #0a0d15f2 26%, #0a0d159c 52%, #0a0d1520 83%), linear-gradient(0deg, #0a0c11, transparent 34%); }
+.hero-content { padding-block: 4.6rem 5rem; }
+.kicker { display: flex; align-items: center; gap: .65rem; color: var(--blue); font-size: .87rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
+.kicker::before { content: ""; width: 1.3rem; height: 2px; background: currentColor; flex: none; }
+h1 { margin-block: 1rem 1.35rem; max-width: 8em; font-size: clamp(3rem, 7.1vw, 7rem); line-height: .96; letter-spacing: -.063em; font-weight: 850; }
+h1 span { color: var(--blue); white-space: nowrap; }
+.lead { max-width: 29rem; color: #d3dded; font-size: clamp(1.02rem, 1.7vw, 1.2rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.7rem; }
+.hero-actions > a:last-child { color: var(--text); font-weight: 670; }
+.hero-content > * { animation: enter .65s ease-out both; }
+.hero-content > :nth-child(2) { animation-delay: .08s; }
+.hero-content > :nth-child(3) { animation-delay: .16s; }
+.hero-content > :nth-child(4) { animation-delay: .24s; }
+@keyframes frame-in { from { transform: scale(1.045); } to { transform: scale(1); } }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.section { margin-block: clamp(3.2rem, 7vw, 6.5rem); }
+h2 { font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: -.047em; text-wrap: balance; }
+.section-head { display: grid; gap: .6rem; margin-bottom: 1.6rem; }
+.rules { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.4rem 2rem; align-items: start; padding: clamp(1.2rem, 3.8vw, 2.3rem); margin-top: 0; border: 1px solid var(--line); border-top-color: #84adff75; border-radius: var(--radius); background: linear-gradient(125deg, #182338, #11151e 72%); }
+.rules h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.rules p { color: var(--muted); }
+.rules p + p { margin-top: .35rem; }
+.rules .rules-warning { color: #ffafb7; font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.tile { min-height: 10.2rem; padding: clamp(1rem, 2.7vw, 1.65rem); background: linear-gradient(145deg, #141a26, var(--panel) 80%); border: 1px solid var(--line); border-radius: 13px; transition: translate .23s ease, border-color .23s ease; }
+.tile::before { display: block; content: ""; width: 1.55rem; height: 3px; margin-bottom: 1.1rem; border-radius: 5px; background: var(--blue); }
+.tile h3 { margin-bottom: .35rem; font-size: 1.18rem; line-height: 1.25; }
+.tile p, .section-head p, details p { color: var(--muted); }
+@media (hover: hover) { .tile:hover { translate: 0 -4px; border-color: #8eb6ff77; } }
+.models-block { padding: clamp(1.2rem, 4.2vw, 3rem); border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(ellipse at 90% 15%, #192942, #11151e 65%); }
+.models { display: flex; flex-wrap: wrap; gap: .48rem; }
+.models span { display: inline-flex; align-items: center; padding: .35rem .7rem; border: 1px solid #9db8ec36; border-radius: 6px; background: #0a0f1a75; color: #d1dcee; font-size: .875rem; }
+.faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1rem clamp(1rem, 5vw, 4rem); }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: .95rem .15rem; min-height: 3.2rem; cursor: pointer; font-weight: 680; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--blue); font-size: 1.45rem; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details[open] summary { color: var(--blue); }
+details p { padding: 0 1rem 1rem .15rem; }
+.join { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 19rem; padding: clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: #152238; }
+.join-photo { position: absolute; inset: 0 0 0 33%; z-index: -2; }
+.join-photo img { object-position: 55% 50%; filter: brightness(.78) saturate(.74); }
+.join::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #121c30 18%, #121c30e8 40%, #121c3040 100%); }
+.join-content { max-width: 36rem; }
+.join p { margin-block: .9rem 1.15rem; color: #d3dded; }
+.footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .85rem 2rem; }
+.footer p, .footer small { color: var(--muted); font-size: .86rem; }
+.footer p { margin-top: .4rem; }
+.reveal { animation: enter .55s ease-out both; }
+@media (max-width: 54rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-photo { left: 18%; }
+  .hero::after { background: linear-gradient(90deg, #0a0d15 0%, #0a0d15df 30%, #0a0d1555 80%), linear-gradient(0deg, #0a0c11, transparent 35%); }
+}
+@media (max-width: 40rem) {
+  .site-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .75rem; min-height: auto; padding-top: .65rem; }
+  .nav-links { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .45rem; }
+  .nav-links a { display: grid; align-items: center; min-height: 2.75rem; }
+  .nav-links a:last-child { padding-right: .25rem; }
+  .hero { display: block; min-height: 0; }
+  .hero-photo { inset: 0 0 auto; height: clamp(14rem, 67vw, 26rem); }
+  .hero-photo img { object-position: 53% 51%; }
+  .hero::after { background: linear-gradient(180deg, #0a0c1100 0%, #0a0c1144 clamp(6rem, 30vw, 12rem), #0a0c11 clamp(14rem, 67vw, 26rem)); }
+  .hero-content { padding-block: clamp(10.5rem, 51vw, 19rem) 2.35rem; }
+  h1 { font-size: clamp(2.6rem, 10.7vw, 4.25rem); }
+  .hero-actions { margin-top: 1.3rem; }
+  .rules, .faq { grid-template-columns: 1fr; }
+  .faq .section-head { margin-bottom: .35rem; }
+  .join { min-height: 0; padding-top: 9rem; }
+  .join-photo { inset: 0 0 auto; height: 13rem; }
+  .join::after { background: linear-gradient(180deg, #121c3000, #121c30 12rem); }
+}
+@media (max-width: 30rem) {
+  .wrap { width: calc(100% - 1.75rem); }
+  .tiles { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .tile::before { margin-bottom: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <nav class="wrap site-nav" aria-label="Основная навигация">
+      <a class="brand" href="#top"><span class="stripes" aria-hidden="true"></span>BMW CLUB</a>
+      <div class="nav-links">
+        <a href="#rules">Правила</a>
+        <a href="#topics">Темы</a>
+        <a href="#models">Модели</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="button button--nav" href="https://t.me/+2aAfOAWaDZw3NGUy" aria-label="BMW CLUB в Telegram">Telegram</a>
+    </nav>
+  </header>
 
- @media(max-width:700px){.hero{padding:30px 0 42px;gap:20px}}
-.hero{padding:60px 0 32px}.rules{background:var(--panel);border:1px solid #283241;border-radius:12px;padding:24px;margin:0 0 16px}.rules h2{margin-bottom:14px}.rules p{margin:8px 0}.rules-warning{font-weight:750;color:#ff9da5}@media(max-width:700px){.hero{padding:30px 0 24px}.rules{padding:18px}}
-</style><link rel="canonical" href="https://arse-source.github.io/bmw-club/"><meta property="og:url" content="https://arse-source.github.io/bmw-club/"></head><body><header><nav class="wrap"><div class="brand">BMW CLUB</div><a class="navlink" href="https://t.me/+2aAfOAWaDZw3NGUy">Наш Telegram ↗</a></nav></header><main class="wrap"><div class="hero"><div><div class="tag">Независимое сообщество • BMW</div><h1>Чат владельцев БМВ<br><span>в Telegram</span></h1><p class="lead">BMW CLUB — русскоязычный чат для владельцев BMW. Здесь можно задать вопросы о ремонте, диагностике, обслуживании и кодировании, а также поделиться опытом с другими владельцами.</p><a class="button" href="https://t.me/+2aAfOAWaDZw3NGUy">➤ Вступить в Telegram</a><div class="fine">Переход по приглашению в группу</div></div></div><section class="rules" aria-labelledby="rules-title"><h2 id="rules-title">Правила чата</h2><p>Чат создан для вопросов и общения по автомобилям</p><p>Пожалуйста, будьте вежливы</p><p class="rules-warning">🛑 За оскорбления и разборки сразу бан</p></section><section><div class="tag">Темы сообщества</div><h2>О чём можно спросить?</h2><div class="tiles"><article class="tile"><b>01 / SERVICE</b><h3>Ремонт BMW</h3><p>Двигатель, коробка передач, подвеска, электрика и поиск причин неисправностей.</p></article><article class="tile"><b>02 / DIAGNOSTICS</b><h3>Диагностика и ошибки</h3><p>Коды неисправностей, симптомы, ISTA и результаты диагностики.</p></article><article class="tile"><b>03 / CODING</b><h3>Кодирование</h3><p>Настройки автомобиля, электронные блоки и дополнительное оборудование.</p></article><article class="tile"><b>04 / MAINTENANCE</b><h3>Обслуживание</h3><p>Масла, фильтры, расходники и регламентные работы.</p></article><article class="tile"><b>05 / PARTS</b><h3>Запчасти</h3><p>Подбор деталей, совместимость и опыт эксплуатации.</p></article><article class="tile"><b>06 / COMMUNITY</b><h3>Опыт владельцев</h3><p>Обсуждение покупки, эксплуатации и особенностей разных моделей.</p></article></div></section><section><h2>Модели и кузова BMW в чате</h2><div class="models"><span>BMW 1 F40</span><span>BMW 2 F44</span><span>BMW 2 G42</span><span>BMW 2 U06</span><span>BMW 3 G20</span><span>BMW 3 G21</span><span>BMW 3 G28</span><span>BMW 4 G22</span><span>BMW 4 G23</span><span>BMW 4 G26</span><span>BMW 5 G30</span><span>BMW 5 G31</span><span>BMW 5 G38</span><span>BMW 5 G60</span><span>BMW 5 G61</span><span>BMW 5 G68</span><span>BMW 6 GT G32</span><span>BMW 7 G11</span><span>BMW 7 G12</span><span>BMW 7 G70</span><span>BMW 8 G14</span><span>BMW 8 G15</span><span>BMW 8 G16</span><span>BMW X1 U11</span><span>BMW X1 U12</span><span>BMW X3 G01</span><span>BMW X3 G08</span><span>BMW X4 G02</span><span>BMW X5 G05</span><span>BMW X5 G18</span><span>BMW X6 G06</span><span>BMW X7 G07</span><span>BMW XM G09</span><span>BMW Z4 G29</span><span>BMW i3 G28</span><span>BMW i4 G26</span><span>BMW i5 G60</span><span>BMW i5 G61</span><span>BMW i5 G68</span><span>BMW i7 G70</span><span>BMW iX I20</span><span>BMW iX1 U11</span><span>BMW iX3 G08</span><span>BMW M2 G87</span><span>BMW M3 G80</span><span>BMW M3 G81</span><span>BMW M4 G82</span><span>BMW M4 G83</span><span>BMW M5 F90</span><span>BMW M5 G90</span><span>BMW M5 G99</span><span>BMW M8 F91</span><span>BMW M8 F92</span><span>BMW M8 F93</span><span>BMW X3 M F97</span><span>BMW X4 M F98</span><span>BMW X5 M F95</span><span>BMW X6 M F96</span></div></section><section><div class="tag">FAQ</div><h2>Частые вопросы</h2><details open><summary>Где задать вопрос по ремонту BMW?</summary><p>В русскоязычном Telegram-чате владельцев BMW. Укажи модель, кузов, год выпуска, двигатель и симптомы неисправности. <a href="https://t.me/+2aAfOAWaDZw3NGUy">Перейти в чат BMW</a>.</p></details><details><summary>Как узнать причину ошибки BMW?</summary><p>Считай код неисправности диагностическим прибором, сохрани точный код и описание, укажи модель автомобиля и обстоятельства появления ошибки. Один код не всегда позволяет определить причину поломки.</p></details><details><summary>Что указать в вопросе о запчастях?</summary><p>Модель, год выпуска, двигатель и каталожный номер детали, если известен. Не публикуй персональные данные и документы автомобиля в открытом доступе.</p></details><details><summary>Можно ли обсуждать кодирование BMW?</summary><p>Да, сайт приглашает к обсуждению кодирования и настроек BMW. Перед изменениями следует сохранить исходные настройки и проверить совместимость оборудования.</p></details></section><div class="cta"><h2>Присоединяйся к BMW CLUB</h2><p>Задай свой вопрос или поделись опытом с другими владельцами BMW.</p><a class="button" href="https://t.me/+2aAfOAWaDZw3NGUy">➤ Открыть Telegram</a></div></main><footer><div class="wrap">BMW CLUB — независимое сообщество. Не является официальным ресурсом BMW AG. </div></footer></body></html>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-photo" aria-hidden="true">
+        <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1000&q=80 1000w" sizes="100vw">
+        <img src="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1440&q=80" srcset="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=960&q=80 960w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1440&q=80 1440w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1920&q=80 1920w" sizes="(max-width: 864px) 82vw, 71vw" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-content">
+        <p class="kicker">Независимое сообщество</p>
+        <h1 id="hero-title">Чат владельцев БМВ <span>в Telegram</span></h1>
+        <p class="lead">Обсуждаем ремонт, диагностику, обслуживание и кодирование BMW. Задавайте вопросы и делитесь опытом с другими владельцами.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://t.me/+2aAfOAWaDZw3NGUy">Вступить в Telegram</a>
+          <a href="#topics">Темы чата</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="rules" class="section rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">Правила чата</h2>
+        <div>
+          <p>Чат создан для вопросов и общения по автомобилям.</p>
+          <p>Пожалуйста, будьте вежливы.</p>
+          <p class="rules-warning">За оскорбления и разборки сразу бан.</p>
+        </div>
+      </section>
+
+      <section id="topics" class="section" aria-labelledby="topics-title">
+        <div class="section-head"><h2 id="topics-title">О чём можно спросить?</h2></div>
+        <div class="tiles">
+          <article class="tile"><h3>Ремонт BMW</h3><p>Двигатель, коробка передач, подвеска, электрика и поиск причин неисправностей.</p></article>
+          <article class="tile"><h3>Диагностика и ошибки</h3><p>Коды неисправностей, симптомы, ISTA и результаты диагностики.</p></article>
+          <article class="tile"><h3>Кодирование</h3><p>Настройки автомобиля, электронные блоки и дополнительное оборудование.</p></article>
+          <article class="tile"><h3>Обслуживание</h3><p>Масла, фильтры, расходники и регламентные работы.</p></article>
+          <article class="tile"><h3>Запчасти</h3><p>Подбор деталей, совместимость и опыт эксплуатации.</p></article>
+          <article class="tile"><h3>Опыт владельцев</h3><p>Обсуждение покупки, эксплуатации и особенностей разных моделей.</p></article>
+        </div>
+      </section>
+
+      <section id="models" class="section models-block" aria-labelledby="models-title">
+        <div class="section-head"><h2 id="models-title">Модели и кузова BMW в чате</h2></div>
+        <div class="models">
+          <span>BMW 1 F40</span>
+          <span>BMW 2 F44</span>
+          <span>BMW 2 G42</span>
+          <span>BMW 2 U06</span>
+          <span>BMW 3 G20</span>
+          <span>BMW 3 G21</span>
+          <span>BMW 3 G28</span>
+          <span>BMW 4 G22</span>
+          <span>BMW 4 G23</span>
+          <span>BMW 4 G26</span>
+          <span>BMW 5 G30</span>
+          <span>BMW 5 G31</span>
+          <span>BMW 5 G38</span>
+          <span>BMW 5 G60</span>
+          <span>BMW 5 G61</span>
+          <span>BMW 5 G68</span>
+          <span>BMW 6 GT G32</span>
+          <span>BMW 7 G11</span>
+          <span>BMW 7 G12</span>
+          <span>BMW 7 G70</span>
+          <span>BMW 8 G14</span>
+          <span>BMW 8 G15</span>
+          <span>BMW 8 G16</span>
+          <span>BMW X1 U11</span>
+          <span>BMW X1 U12</span>
+          <span>BMW X3 G01</span>
+          <span>BMW X3 G08</span>
+          <span>BMW X4 G02</span>
+          <span>BMW X5 G05</span>
+          <span>BMW X5 G18</span>
+          <span>BMW X6 G06</span>
+          <span>BMW X7 G07</span>
+          <span>BMW XM G09</span>
+          <span>BMW Z4 G29</span>
+          <span>BMW i3 G28</span>
+          <span>BMW i4 G26</span>
+          <span>BMW i5 G60</span>
+          <span>BMW i5 G61</span>
+          <span>BMW i5 G68</span>
+          <span>BMW i7 G70</span>
+          <span>BMW iX I20</span>
+          <span>BMW iX1 U11</span>
+          <span>BMW iX3 G08</span>
+          <span>BMW M2 G87</span>
+          <span>BMW M3 G80</span>
+          <span>BMW M3 G81</span>
+          <span>BMW M4 G82</span>
+          <span>BMW M4 G83</span>
+          <span>BMW M5 F90</span>
+          <span>BMW M5 G90</span>
+          <span>BMW M5 G99</span>
+          <span>BMW M8 F91</span>
+          <span>BMW M8 F92</span>
+          <span>BMW M8 F93</span>
+          <span>BMW X3 M F97</span>
+          <span>BMW X4 M F98</span>
+          <span>BMW X5 M F95</span>
+          <span>BMW X6 M F96</span>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq" aria-labelledby="faq-title">
+        <div class="section-head"><h2 id="faq-title">Частые вопросы</h2></div>
+        <div>
+          <details open><summary>Где задать вопрос по ремонту BMW?</summary><p>В русскоязычном Telegram-чате владельцев BMW. Укажи модель, кузов, год выпуска, двигатель и симптомы неисправности. <a href="https://t.me/+2aAfOAWaDZw3NGUy">Перейти в чат BMW</a>.</p></details>
+          <details><summary>Как узнать причину ошибки BMW?</summary><p>Считай код неисправности диагностическим прибором, сохрани точный код и описание, укажи модель автомобиля и обстоятельства появления ошибки. Один код не всегда позволяет определить причину поломки.</p></details>
+          <details><summary>Что указать в вопросе о запчастях?</summary><p>Модель, год выпуска, двигатель и каталожный номер детали, если известен. Не публикуй персональные данные и документы автомобиля в открытом доступе.</p></details>
+          <details><summary>Можно ли обсуждать кодирование BMW?</summary><p>Да, в чате можно обсуждать кодирование и настройки BMW. Перед изменениями следует сохранить исходные настройки и проверить совместимость оборудования.</p></details>
+        </div>
+      </section>
+
+      <section class="section join" aria-labelledby="join-title">
+        <picture class="join-photo" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=900&q=80 900w" sizes="100vw">
+          <img src="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=960&q=80" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=960&q=80 960w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=1440&q=80 1440w" sizes="(max-width: 1200px) 62vw, 820px" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="join-content">
+          <h2 id="join-title">Присоединяйся к BMW CLUB</h2>
+          <p>Задай свой вопрос или поделись опытом с другими владельцами BMW.</p>
+          <a class="button" href="https://t.me/+2aAfOAWaDZw3NGUy">Открыть Telegram</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#top"><span class="stripes" aria-hidden="true"></span>BMW CLUB</a>
+        <p>BMW CLUB — независимое сообщество. Не является официальным ресурсом BMW AG.</p>
+      </div>
+      <small>Фото на Unsplash<br>
+        <a href="https://unsplash.com/photos/_doRkx8Csic">Tim Meyer</a> ·
+        <a href="https://unsplash.com/photos/HkidFwI1bac">Avenir Visuals</a>
+      </small>
+    </div>
+  </footer>
+  <script>
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("reveal");
+          observer.unobserve(entry.target);
+        }
+      });
+      for (const section of document.querySelectorAll(".section")) {
+        if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
+      }
+    }
+  </script>
+</body>
+</html>
