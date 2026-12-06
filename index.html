@@ -53,7 +53,7 @@ h1, h2, h3, p { margin: 0; }
 .button--nav:hover { color: #1f160e; }
 .hero { position: relative; display: grid; align-items: center; isolation: isolate; overflow: hidden; min-height: clamp(36rem, 80svh, 50rem); background: radial-gradient(ellipse at 75% 30%, #29463a, #111c17 70%); }
 .hero::before { content: ""; position: absolute; z-index: 1; bottom: 1rem; right: 0; width: clamp(4rem, 16vw, 14rem); height: 2px; background: linear-gradient(90deg, transparent, var(--red) 74%); }
-.hero-photo { position: absolute; z-index: -2; inset: 0 0 0 29%; }
+.hero-photo { position: absolute; z-index: -2; inset: 0 0 0 29%; mask-image: linear-gradient(90deg, transparent, #000 19%); }
 .hero-photo img, .join-photo img { width: 100%; height: 100%; object-fit: cover; }
 .hero-photo img { object-position: 55% 52%; filter: saturate(.88) brightness(.78); animation: frame-in 1.4s ease-out both; }
 .hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #101a15 0%, #101a15f2 26%, #101a159c 52%, #101a1520 83%), linear-gradient(0deg, #0b100e, transparent 34%); }
@@ -149,7 +149,7 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
   .nav-links a { display: grid; align-items: center; min-height: 2.75rem; }
   .nav-links a:last-child { padding-right: .25rem; }
   .hero { display: block; min-height: 0; }
-  .hero-photo { inset: 0 0 auto; height: clamp(14rem, 67vw, 26rem); }
+  .hero-photo { inset: 0 0 auto; height: clamp(14rem, 67vw, 26rem); mask-image: none; }
   .hero-photo img { object-position: 53% 51%; }
   .hero::after { background: linear-gradient(180deg, #0b100e00 0%, #0b100e44 clamp(6rem, 30vw, 12rem), #0b100e clamp(14rem, 67vw, 26rem)); }
   .hero-content { padding-block: clamp(10.5rem, 51vw, 19rem) 2.35rem; }
@@ -198,7 +198,7 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
       </picture>
       <div class="wrap hero-content">
         <p class="kicker">Независимое сообщество</p>
-        <h1 id="hero-title">Чат владельцев БМВ<span>в Telegram</span></h1>
+        <h1 id="hero-title">Чат владельцев БМВ <span>в Telegram</span></h1>
         <p class="lead">Обсуждаем ремонт, диагностику, обслуживание и кодирование BMW. Задавайте вопросы и делитесь опытом с другими владельцами.</p>
         <div class="hero-actions">
           <a class="button" href="https://t.me/+2aAfOAWaDZw3NGUy">Вступить в Telegram</a>
