@@ -51,12 +51,12 @@ h1, h2, h3, p { margin: 0; }
 .button:active { translate: 0 1px; }
 .button--nav { min-height: 2.65rem; font-size: .88rem; padding-inline: .95rem; background: transparent; color: var(--text); border-color: #deb98b55; }
 .button--nav:hover { color: #1f160e; }
-.hero { position: relative; display: grid; align-items: center; isolation: isolate; overflow: hidden; min-height: clamp(36rem, 80svh, 50rem); background: radial-gradient(ellipse at 75% 30%, #29463a, #111c17 70%); }
+.hero { position: relative; display: grid; align-items: center; isolation: isolate; overflow: hidden; min-height: clamp(36rem, 80svh, 50rem); background: radial-gradient(ellipse at 75% 30%, #292a2b, #111214 70%); }
 .hero::before { content: ""; position: absolute; z-index: 1; bottom: 1rem; right: 0; width: clamp(4rem, 16vw, 14rem); height: 2px; background: linear-gradient(90deg, transparent, var(--red) 74%); }
 .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 29%; mask-image: linear-gradient(90deg, transparent, #000 19%); }
 .hero-photo img, .join-photo img { width: 100%; height: 100%; object-fit: cover; }
-.hero-photo img { object-position: 55% 52%; filter: saturate(.88) brightness(.78); animation: frame-in 1.4s ease-out both; }
-.hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #101a15 0%, #101a15f2 26%, #101a159c 52%, #101a1520 83%), linear-gradient(0deg, #0b100e, transparent 34%); }
+.hero-photo img { object-position: 55% 52%; filter: saturate(.94) brightness(.94); animation: frame-in 1.4s ease-out both; }
+.hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #111214 0%, #111214f5 25%, #11121491 51%, #11121412 84%), linear-gradient(0deg, #0b100e 0%, #11121475 13%, transparent 36%); }
 .hero-content { padding-block: 4.6rem 5rem; }
 .hero-content::after { content: ""; display: block; width: 3.2rem; height: 3px; margin-top: 2rem; background: linear-gradient(90deg, var(--bronze) 75%, var(--red) 75%); transform: skewX(-24deg); }
 .kicker { display: flex; align-items: center; gap: .65rem; color: var(--bronze); font-size: .87rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
@@ -127,21 +127,46 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
 }
 @media (hover: hover) { .faq summary:hover { color: var(--bronze); } }
 .faq-answer p { padding: 0 1rem 1rem .7rem; }
-.join { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 19rem; padding: clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: var(--radius); border-top-color: #cba47b80; background: var(--carbon), #17271f; }
+.join { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 19rem; padding: clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: var(--radius); border-top-color: #cba47b80; background: var(--carbon), #161719; }
 .join-photo { position: absolute; inset: 0 0 0 33%; z-index: -2; }
-.join-photo img { object-position: 55% 60%; filter: brightness(.78) saturate(.74); }
-.join::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #17271e 18%, #17271ee8 40%, #17271e40 100%); }
+.join-photo img { object-position: 55% 60%; filter: brightness(.9) saturate(.91); }
+.join::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #161719 24%, #161719eb 42%, #16171918 100%); }
 .join-content { max-width: 36rem; }
 .join p { margin-block: .9rem 1.15rem; color: #e0e5dc; }
 .footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .85rem 2rem; }
 .footer p, .footer small { color: var(--muted); font-size: .86rem; }
 .footer p { margin-top: .4rem; }
-.reveal { animation: enter .55s ease-out both; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-pending:not(:focus-within):not(:target) {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  .scroll-enter:not(:focus-within) {
+    animation: scroll-enter .68s cubic-bezier(.2, .75, .25, 1) var(--scroll-delay, 0ms) backwards;
+  }
+}
+@keyframes scroll-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 40.0625rem) and (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 650px;
+    }
+  }
+}
+@keyframes hero-drift {
+  from { translate: 0 0; }
+  to { translate: 0 65px; }
+}
 @media (max-width: 54rem) {
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-photo { left: 18%; }
-  .hero::after { background: linear-gradient(90deg, #101a15 0%, #101a15df 30%, #101a1555 80%), linear-gradient(0deg, #0b100e, transparent 35%); }
+  .hero::after { background: linear-gradient(90deg, #111214 0%, #111214e8 26%, #11121435 83%), linear-gradient(0deg, #0b100e 0%, #11121475 15%, transparent 38%); }
 }
 @media (max-width: 40rem) {
   .site-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .75rem; min-height: auto; padding-top: .65rem; }
@@ -151,7 +176,7 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
   .hero { display: block; min-height: 0; }
   .hero-photo { inset: 0 0 auto; height: clamp(14rem, 67vw, 26rem); mask-image: none; }
   .hero-photo img { object-position: 53% 51%; }
-  .hero::after { background: linear-gradient(180deg, #0b100e00 0%, #0b100e44 clamp(6rem, 30vw, 12rem), #0b100e clamp(14rem, 67vw, 26rem)); }
+  .hero::after { background: linear-gradient(180deg, transparent 0%, #11121420 clamp(6rem, 30vw, 12rem), #111214 clamp(14rem, 67vw, 26rem)); }
   .hero-content { padding-block: clamp(10.5rem, 51vw, 19rem) 2.35rem; }
   h1 { font-size: clamp(2.6rem, 10.7vw, 4.25rem); }
   .hero-actions { margin-top: 1.3rem; }
@@ -161,7 +186,7 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
   .faq .section-head { margin-bottom: .35rem; }
   .join { min-height: 0; padding-top: 9rem; }
   .join-photo { inset: 0 0 auto; height: 13rem; }
-  .join::after { background: linear-gradient(180deg, #17271e00, #17271e 12rem); }
+  .join::after { background: linear-gradient(180deg, transparent, #161719 12rem); }
 }
 @media (max-width: 30rem) {
   .wrap { width: calc(100% - 1.75rem); }
@@ -330,19 +355,29 @@ h2 { font-weight: 790; font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06
     </div>
   </footer>
   <script>
-    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      const revealItems = document.querySelectorAll(
+        "#rules, #topics .section-head, .tile, #models, #faq .section-head, #faq details, .join"
+      );
       const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("reveal");
-          observer.unobserve(entry.target);
+        let delay = 0;
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.style.setProperty("--scroll-delay", `${delay}ms`);
+          target.classList.replace("scroll-pending", "scroll-enter");
+          observer.unobserve(target);
+          delay = Math.min(delay + 65, 195);
         }
-      });
-      for (const section of document.querySelectorAll(".section")) {
-        if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
+      }, { rootMargin: "0px 0px -8% 0px" });
+
+      for (const item of revealItems) {
+        if (item.getBoundingClientRect().top < window.innerHeight) continue;
+        item.classList.add("scroll-pending");
+        observer.observe(item);
       }
     }
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
     for (const item of document.querySelectorAll(".faq details")) {
       const summary = item.querySelector("summary");
