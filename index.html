@@ -57,7 +57,7 @@ h1, h2, h3, p { margin: 0; }
 .hero-content { padding-block: 4.6rem 5rem; }
 .kicker { display: flex; align-items: center; gap: .65rem; color: var(--blue); font-size: .87rem; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
 .kicker::before { content: ""; width: 1.3rem; height: 2px; background: currentColor; flex: none; }
-h1 { margin-block: 1rem 1.35rem; max-width: 8em; font-size: clamp(3rem, 7.1vw, 7rem); line-height: .96; letter-spacing: -.063em; font-weight: 850; }
+h1 { margin-block: 1rem 1.35rem; max-width: 8em; font-size: clamp(3rem, 6vw, 5.85rem); line-height: .96; letter-spacing: -.063em; font-weight: 850; }
 h1 span { color: var(--blue); white-space: nowrap; }
 .lead { max-width: 29rem; color: #d3dded; font-size: clamp(1.02rem, 1.7vw, 1.2rem); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.7rem; }
@@ -96,7 +96,7 @@ details[open] summary { color: var(--blue); }
 details p { padding: 0 1rem 1rem .15rem; }
 .join { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 19rem; padding: clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: #152238; }
 .join-photo { position: absolute; inset: 0 0 0 33%; z-index: -2; }
-.join-photo img { object-position: 55% 50%; filter: brightness(.78) saturate(.74); }
+.join-photo img { object-position: 55% 60%; filter: brightness(.78) saturate(.74); }
 .join::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #121c30 18%, #121c30e8 40%, #121c3040 100%); }
 .join-content { max-width: 36rem; }
 .join p { margin-block: .9rem 1.15rem; color: #d3dded; }
@@ -158,8 +158,8 @@ details p { padding: 0 1rem 1rem .15rem; }
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-photo" aria-hidden="true">
-        <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1000&q=80 1000w" sizes="100vw">
-        <img src="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1440&q=80" srcset="https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=960&q=80 960w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1440&q=80 1440w, https://images.unsplash.com/photo-1591264924325-91f301784300?auto=format&fit=max&w=1920&q=80 1920w" sizes="(max-width: 864px) 82vw, 71vw" alt="" fetchpriority="high">
+        <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=1000&amp;q=80 1000w" sizes="100vw">
+        <img src="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=1440&amp;q=80" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=1440&amp;q=80 1440w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&amp;fit=max&amp;w=1920&amp;q=80 1920w" sizes="(max-width: 864px) 82vw, 71vw" alt="" fetchpriority="high">
       </picture>
       <div class="wrap hero-content">
         <p class="kicker">Независимое сообщество</p>
@@ -270,8 +270,8 @@ details p { padding: 0 1rem 1rem .15rem; }
 
       <section class="section join" aria-labelledby="join-title">
         <picture class="join-photo" aria-hidden="true">
-          <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=900&q=80 900w" sizes="100vw">
-          <img src="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=960&q=80" srcset="https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=640&q=80 640w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=960&q=80 960w, https://images.unsplash.com/photo-1747944771983-fbdfdb9f0db7?auto=format&fit=max&w=1440&q=80 1440w" sizes="(max-width: 1200px) 62vw, 820px" alt="" loading="lazy" decoding="async">
+          <source media="(max-width: 640px)" srcset="https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=900&amp;q=80 900w" sizes="100vw">
+          <img src="https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=960&amp;q=80" srcset="https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=960&amp;q=80 960w, https://images.unsplash.com/photo-1741100364583-517e399dd25e?auto=format&amp;fit=max&amp;w=1440&amp;q=80 1440w" sizes="(max-width: 1200px) 62vw, 820px" alt="" loading="lazy" decoding="async">
         </picture>
         <div class="join-content">
           <h2 id="join-title">Присоединяйся к BMW CLUB</h2>
@@ -289,8 +289,8 @@ details p { padding: 0 1rem 1rem .15rem; }
         <p>BMW CLUB — независимое сообщество. Не является официальным ресурсом BMW AG.</p>
       </div>
       <small>Фото на Unsplash<br>
-        <a href="https://unsplash.com/photos/_doRkx8Csic">Tim Meyer</a> ·
-        <a href="https://unsplash.com/photos/HkidFwI1bac">Avenir Visuals</a>
+        <a href="https://unsplash.com/photos/HkidFwI1bac">Avenir Visuals</a> ·
+        <a href="https://unsplash.com/photos/VIs59K6_KbI">Yevhenii Melnychenko</a>
       </small>
     </div>
   </footer>
