@@ -86,14 +86,42 @@ h2 { font-size: clamp(1.95rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: 
 .models { display: flex; flex-wrap: wrap; gap: .48rem; }
 .models span { display: inline-flex; align-items: center; padding: .35rem .7rem; border: 1px solid #9db8ec36; border-radius: 6px; background: #0a0f1a75; color: #d1dcee; font-size: .875rem; }
 .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1rem clamp(1rem, 5vw, 4rem); }
-details { border-bottom: 1px solid var(--line); }
-details:first-child { border-top: 1px solid var(--line); }
-summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: .95rem .15rem; min-height: 3.2rem; cursor: pointer; font-weight: 680; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--blue); font-size: 1.45rem; line-height: 1; }
-details[open] summary::after { content: "−"; }
-details[open] summary { color: var(--blue); }
-details p { padding: 0 1rem 1rem .15rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.2rem;
+  padding: .95rem 2rem .95rem .15rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 680;
+  transition: color .22s ease;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before, .faq summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: .3rem;
+  width: .75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  translate: 0 -50%;
+}
+.faq summary::before {
+  transform: rotate(90deg);
+  transition: transform .28s ease, opacity .28s ease;
+}
+.faq details[open]:not([data-closing]) summary { color: var(--blue); }
+.faq details[open]:not([data-closing]) summary::before {
+  transform: rotate(0);
+  opacity: 0;
+}
+@media (hover: hover) { .faq summary:hover { color: var(--blue); } }
+.faq-answer p { padding: 0 1rem 1rem .15rem; }
 .join { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 19rem; padding: clamp(1.25rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: #152238; }
 .join-photo { position: absolute; inset: 0 0 0 33%; z-index: -2; }
 .join-photo img { object-position: 55% 60%; filter: brightness(.78) saturate(.74); }
@@ -261,10 +289,10 @@ details p { padding: 0 1rem 1rem .15rem; }
       <section id="faq" class="section faq" aria-labelledby="faq-title">
         <div class="section-head"><h2 id="faq-title">Частые вопросы</h2></div>
         <div>
-          <details open><summary>Где задать вопрос по ремонту BMW?</summary><p>В русскоязычном Telegram-чате владельцев BMW. Укажи модель, кузов, год выпуска, двигатель и симптомы неисправности. <a href="https://t.me/+2aAfOAWaDZw3NGUy">Перейти в чат BMW</a>.</p></details>
-          <details><summary>Как узнать причину ошибки BMW?</summary><p>Считай код неисправности диагностическим прибором, сохрани точный код и описание, укажи модель автомобиля и обстоятельства появления ошибки. Один код не всегда позволяет определить причину поломки.</p></details>
-          <details><summary>Что указать в вопросе о запчастях?</summary><p>Модель, год выпуска, двигатель и каталожный номер детали, если известен. Не публикуй персональные данные и документы автомобиля в открытом доступе.</p></details>
-          <details><summary>Можно ли обсуждать кодирование BMW?</summary><p>Да, в чате можно обсуждать кодирование и настройки BMW. Перед изменениями следует сохранить исходные настройки и проверить совместимость оборудования.</p></details>
+          <details open><summary>Где задать вопрос по ремонту BMW?</summary><div class="faq-answer"><p>В русскоязычном Telegram-чате владельцев BMW. Укажи модель, кузов, год выпуска, двигатель и симптомы неисправности. <a href="https://t.me/+2aAfOAWaDZw3NGUy">Перейти в чат BMW</a>.</p></div></details>
+          <details><summary>Как узнать причину ошибки BMW?</summary><div class="faq-answer"><p>Считай код неисправности диагностическим прибором, сохрани точный код и описание, укажи модель автомобиля и обстоятельства появления ошибки. Один код не всегда позволяет определить причину поломки.</p></div></details>
+          <details><summary>Что указать в вопросе о запчастях?</summary><div class="faq-answer"><p>Модель, год выпуска, двигатель и каталожный номер детали, если известен. Не публикуй персональные данные и документы автомобиля в открытом доступе.</p></div></details>
+          <details><summary>Можно ли обсуждать кодирование BMW?</summary><div class="faq-answer"><p>Да, в чате можно обсуждать кодирование и настройки BMW. Перед изменениями следует сохранить исходные настройки и проверить совместимость оборудования.</p></div></details>
         </div>
       </section>
 
@@ -307,6 +335,51 @@ details p { padding: 0 1rem 1rem .15rem; }
         if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
       }
     }
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    for (const item of document.querySelectorAll(".faq details")) {
+      const summary = item.querySelector("summary");
+      const answer = item.querySelector(".faq-answer");
+      if (typeof answer.animate !== "function") continue;
+
+      let animation;
+      summary.addEventListener("click", (event) => {
+        if (reducedMotion.matches && !animation) return;
+        event.preventDefault();
+
+        const opening = !item.open || item.hasAttribute("data-closing");
+        const fromHeight = item.open ? answer.getBoundingClientRect().height : 0;
+        const fromOpacity = item.open ? Number(getComputedStyle(answer).opacity) : 0;
+        animation?.cancel();
+
+        if (reducedMotion.matches) {
+          item.open = opening;
+          item.removeAttribute("data-closing");
+          animation = undefined;
+          return;
+        }
+
+        item.open = true;
+        item.toggleAttribute("data-closing", !opening);
+        const nextAnimation = answer.animate(
+          [
+            { height: `${fromHeight}px`, opacity: fromOpacity, overflow: "hidden" },
+            { height: opening ? `${answer.scrollHeight}px` : "0px", opacity: opening ? 1 : 0, overflow: "hidden" }
+          ],
+          { duration: opening ? 330 : 260, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both" }
+        );
+        animation = nextAnimation;
+
+        nextAnimation.onfinish = () => {
+          if (animation !== nextAnimation) return;
+          item.open = opening;
+          item.removeAttribute("data-closing");
+          nextAnimation.cancel();
+          animation = undefined;
+        };
+      });
+    }
+
   </script>
 </body>
 </html>
